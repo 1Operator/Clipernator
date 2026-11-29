@@ -1416,6 +1416,7 @@ const BT_CAKEBOSS = new BTSelector(
       ai.layerPhases = ai.layerPhases || ['fall', 'hidden', 'hidden'];
       ai.layerFallFrames = ai.layerFallFrames || [0, 0, 0];
       ai.layerFallFrameTicks = ai.layerFallFrameTicks || [0, 0, 0];
+      ai.layerFallOffsets = ai.layerFallOffsets || [0, 0, 0];
       ai.layerStartSpinFrames = ai.layerStartSpinFrames || [0, 0, 0];
       ai.layerStartSpinFrameTicks = ai.layerStartSpinFrameTicks || [0, 0, 0];
 
@@ -1428,6 +1429,9 @@ const BT_CAKEBOSS = new BTSelector(
         pos.y = center.y;
 
         const fallFrameCounts = [35, 51, 54];
+        const bounceCounts = [2, 2, 1];
+        const bounceHeights = [54, 38, 28];
+        const dropHeight = center.y - bounds.top + 130;
         for (let i = 0; i < 3; i++) {
           if (ai.layerPhases[i] !== 'fall') continue;
           ai.layerFallFrameTicks[i]++;
@@ -1435,13 +1439,29 @@ const BT_CAKEBOSS = new BTSelector(
             ai.layerFallFrameTicks[i] = 0;
             ai.layerFallFrames[i]++;
           }
+          const fallProgress = Math.min(
+            1,
+            ai.layerFallFrames[i] / (fallFrameCounts[i] - 1)
+          );
+          const descentProgress = Math.min(1, fallProgress / 0.78);
+          const easedDescent = descentProgress * descentProgress;
+          const bounceProgress = Math.max(0, (fallProgress - 0.78) / 0.22);
+          const bounce = Math.pow(
+            Math.sin(Math.PI * bounceCounts[i] * bounceProgress),
+            2
+          ) * (1 - bounceProgress);
+          ai.layerFallOffsets[i] =
+            -dropHeight * (1 - easedDescent) - bounceHeights[i] * bounce;
+
           if (ai.layerFallFrames[i] >= fallFrameCounts[i]) {
             ai.layerFallFrames[i] = fallFrameCounts[i] - 1;
+            ai.layerFallOffsets[i] = 0;
             if (i === 0) {
               ai.layerPhases[0] = 'spin';
               ai.layerPhases[1] = 'fall';
               ai.layerFallFrames[1] = 0;
               ai.layerFallFrameTicks[1] = 0;
+              ai.layerFallOffsets[1] = -dropHeight;
             } else if (i === 1) {
               ai.layerPhases[1] = 'spinStart';
               ai.layerStartSpinFrames[1] = 0;
@@ -1469,6 +1489,7 @@ const BT_CAKEBOSS = new BTSelector(
               ai.layerPhases[2] = 'fall';
               ai.layerFallFrames[2] = 0;
               ai.layerFallFrameTicks[2] = 0;
+              ai.layerFallOffsets[2] = -dropHeight;
             } else {
               ai.fallSequenceComplete = true;
             }

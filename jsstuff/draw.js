@@ -538,6 +538,7 @@ function drawCakeBoss(epos, ehp, ai, frozen) {
   const layerSpinFrames = ai.layerSpinFrames || [0, 0, 0];
   const layerPhases = ai.layerPhases || ['spin', 'spin', 'spin'];
   const layerFallFrames = ai.layerFallFrames || [0, 0, 0];
+  const layerFallOffsets = ai.layerFallOffsets || [0, 0, 0];
 
   ctx.save();
   ctx.translate(x, y);
@@ -554,7 +555,8 @@ function drawCakeBoss(epos, ehp, ai, frozen) {
     if (phase === 'hidden') return;
 
     ctx.save();
-    ctx.translate(layerOffsets[index] || 0, layer.y);
+    const fallOffset = phase === 'fall' ? (layerFallOffsets[index] || 0) : 0;
+    ctx.translate(layerOffsets[index] || 0, layer.y + fallOffset);
     if (phase === 'fall') {
       if (layer.fallImage.complete && layer.fallImage.naturalWidth > 0) {
         const columns = layer.fallColumns;

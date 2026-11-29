@@ -2586,6 +2586,7 @@ function startAntipieBoss(centered = false) {
     layerPhases: ['fall', 'hidden', 'hidden'],
     layerFallFrames: [0, 0, 0],
     layerFallFrameTicks: [0, 0, 0],
+    layerFallOffsets: [0, 0, 0],
     layerStartSpinFrames: [0, 0, 0],
     layerStartSpinFrameTicks: [0, 0, 0],
     fallSequenceComplete: false,
