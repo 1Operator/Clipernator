@@ -279,6 +279,12 @@ antipieLayer2Img.src = '/Clipernator/sprites/enemies/ANTIPIE/Layer2.png';
 const antipieLayer3Img = new Image();
 antipieLayer3Img.src = '/Clipernator/sprites/enemies/ANTIPIE/Layer3.png';
 
+const antipieLayer2FallImg = new Image();
+antipieLayer2FallImg.src = '/Clipernator/sprites/enemies/ANTIPIE/Layer2Fall.png';
+
+const antipieLayer3FallImg = new Image();
+antipieLayer3FallImg.src = '/Clipernator/sprites/enemies/ANTIPIE/Layer3Fall.png';
+
 const antipieLayer1SpinImg = new Image();
 antipieLayer1SpinImg.src = '/Clipernator/sprites/enemies/ANTIPIE/Layer1Spin.png';
 
@@ -287,6 +293,12 @@ antipieLayer2SpinImg.src = '/Clipernator/sprites/enemies/ANTIPIE/Layer2Spin.png'
 
 const antipieLayer3SpinImg = new Image();
 antipieLayer3SpinImg.src = '/Clipernator/sprites/enemies/ANTIPIE/Layer3Spin.png';
+
+const antipieLayer2StartSpinImg = new Image();
+antipieLayer2StartSpinImg.src = '/Clipernator/sprites/enemies/ANTIPIE/Layer2StartSpin.png';
+
+const antipieLayer3StartSpinImg = new Image();
+antipieLayer3StartSpinImg.src = '/Clipernator/sprites/enemies/ANTIPIE/Layer3SpinStart.png';
 
 // Water balloon sprite sheets (mask enemy)
 // All sheets: 1024×1024 per frame

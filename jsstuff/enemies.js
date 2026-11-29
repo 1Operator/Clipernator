@@ -1412,6 +1412,70 @@ const BT_CAKEBOSS = new BTSelector(
       constrainAntipiePosition(pos, vel, 170, true);
       vel.vx = 0;
       vel.vy = 0;
+
+      ai.layerPhases = ai.layerPhases || ['fall', 'hidden', 'hidden'];
+      ai.layerFallFrames = ai.layerFallFrames || [0, 0, 0];
+      ai.layerFallFrameTicks = ai.layerFallFrameTicks || [0, 0, 0];
+      ai.layerStartSpinFrames = ai.layerStartSpinFrames || [0, 0, 0];
+      ai.layerStartSpinFrameTicks = ai.layerStartSpinFrameTicks || [0, 0, 0];
+
+      if (!ai.fallSequenceComplete) {
+        const center = {
+          x: (bounds.left + bounds.right) / 2,
+          y: (bounds.top + bounds.bottom) / 2,
+        };
+        pos.x = center.x;
+        pos.y = center.y;
+
+        const fallFrameCounts = [8, 51, 54];
+        for (let i = 0; i < 3; i++) {
+          if (ai.layerPhases[i] !== 'fall') continue;
+          ai.layerFallFrameTicks[i]++;
+          if (ai.layerFallFrameTicks[i] >= 4) {
+            ai.layerFallFrameTicks[i] = 0;
+            ai.layerFallFrames[i]++;
+          }
+          if (ai.layerFallFrames[i] >= fallFrameCounts[i]) {
+            ai.layerFallFrames[i] = fallFrameCounts[i] - 1;
+            if (i === 0) {
+              ai.layerPhases[0] = 'spin';
+              ai.layerPhases[1] = 'fall';
+              ai.layerFallFrames[1] = 0;
+              ai.layerFallFrameTicks[1] = 0;
+            } else if (i === 1) {
+              ai.layerPhases[1] = 'spinStart';
+              ai.layerStartSpinFrames[1] = 0;
+              ai.layerStartSpinFrameTicks[1] = 0;
+            } else {
+              ai.layerPhases[2] = 'spinStart';
+              ai.layerStartSpinFrames[2] = 0;
+              ai.layerStartSpinFrameTicks[2] = 0;
+            }
+          }
+        }
+
+        for (let i = 1; i < 3; i++) {
+          if (ai.layerPhases[i] !== 'spinStart') continue;
+          ai.layerStartSpinFrameTicks[i]++;
+          if (ai.layerStartSpinFrameTicks[i] >= 4) {
+            ai.layerStartSpinFrameTicks[i] = 0;
+            ai.layerStartSpinFrames[i]++;
+          }
+          const startFrameCount = i === 1 ? 16 : 36;
+          if (ai.layerStartSpinFrames[i] >= startFrameCount) {
+            ai.layerStartSpinFrames[i] = 0;
+            ai.layerPhases[i] = 'spin';
+            if (i === 1) {
+              ai.layerPhases[2] = 'fall';
+              ai.layerFallFrames[2] = 0;
+              ai.layerFallFrameTicks[2] = 0;
+            } else {
+              ai.fallSequenceComplete = true;
+            }
+          }
+        }
+      }
+
       ai.layerSpinFrames = ai.layerSpinFrames || [0, 0, 0];
       ai.layerSpinFrameTicks = ai.layerSpinFrameTicks || [0, 0, 0];
       const layerSpinFrameCounts = [36, 24, 44];

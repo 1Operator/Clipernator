@@ -2583,6 +2583,12 @@ function startAntipieBoss(centered = false) {
     orbitRetargetTimer: 0,
     layerSpinFrames: [0, 0, 0],
     layerSpinFrameTicks: [0, 0, 0],
+    layerPhases: ['fall', 'hidden', 'hidden'],
+    layerFallFrames: [0, 0, 0],
+    layerFallFrameTicks: [0, 0, 0],
+    layerStartSpinFrames: [0, 0, 0],
+    layerStartSpinFrameTicks: [0, 0, 0],
+    fallSequenceComplete: false,
     windowActive: false,
   });
   spawnParticles(x, y, '#ff69b4', 20);
