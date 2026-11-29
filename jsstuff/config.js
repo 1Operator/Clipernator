@@ -279,6 +279,9 @@ antipieLayer2Img.src = '/Clipernator/sprites/enemies/ANTIPIE/Layer2.png';
 const antipieLayer3Img = new Image();
 antipieLayer3Img.src = '/Clipernator/sprites/enemies/ANTIPIE/Layer3.png';
 
+const antipieLayer1FallImg = new Image();
+antipieLayer1FallImg.src = '/Clipernator/sprites/enemies/ANTIPIE/Layer1Fall.png';
+
 const antipieLayer2FallImg = new Image();
 antipieLayer2FallImg.src = '/Clipernator/sprites/enemies/ANTIPIE/Layer2Fall.png';
 

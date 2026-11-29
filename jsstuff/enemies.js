@@ -1427,7 +1427,7 @@ const BT_CAKEBOSS = new BTSelector(
         pos.x = center.x;
         pos.y = center.y;
 
-        const fallFrameCounts = [8, 51, 54];
+        const fallFrameCounts = [35, 51, 54];
         for (let i = 0; i < 3; i++) {
           if (ai.layerPhases[i] !== 'fall') continue;
           ai.layerFallFrameTicks[i]++;

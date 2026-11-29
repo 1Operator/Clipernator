@@ -544,7 +544,7 @@ function drawCakeBoss(epos, ehp, ai, frozen) {
   if (frozen) ctx.globalAlpha = 0.7;
 
   const layers = [
-    { image: antipieLayer1Img, fallImage: antipieLayer1Img, spinImage: antipieLayer1SpinImg, frames: 36, fallFrames: 8, fallColumns: 4, fallRows: 2, width: 210, height: 140, y: 30 },
+    { image: antipieLayer1Img, fallImage: antipieLayer1FallImg, spinImage: antipieLayer1SpinImg, frames: 36, fallFrames: 35, fallColumns: 4, fallRows: 9, width: 210, height: 140, y: 30 },
     { image: antipieLayer2Img, fallImage: antipieLayer2FallImg, startSpinImage: antipieLayer2StartSpinImg, spinImage: antipieLayer2SpinImg, frames: 24, fallFrames: 51, fallColumns: 8, fallRows: 7, startSpinFrames: 16, width: 164, height: 164, y: -33 },
     { image: antipieLayer3Img, fallImage: antipieLayer3FallImg, startSpinImage: antipieLayer3StartSpinImg, spinImage: antipieLayer3SpinImg, frames: 44, fallFrames: 54, fallColumns: 8, fallRows: 8, startSpinFrames: 36, width: 132, height: 132, y: -90 },
   ];
@@ -555,33 +555,37 @@ function drawCakeBoss(epos, ehp, ai, frozen) {
 
     ctx.save();
     ctx.translate(layerOffsets[index] || 0, layer.y);
-    if (phase === 'fall' && layer.fallImage.complete && layer.fallImage.naturalWidth > 0) {
-      const columns = layer.fallColumns;
-      const rows = layer.fallRows;
-      const frameWidth = layer.fallImage.naturalWidth / columns;
-      const frameHeight = layer.fallImage.naturalHeight / rows;
-      const frame = layerFallFrames[index] % layer.fallFrames;
-      const sourceX = (frame % columns) * frameWidth;
-      const sourceY = Math.floor(frame / columns) * frameHeight;
-      ctx.drawImage(
-        layer.fallImage,
-        sourceX, sourceY, frameWidth, frameHeight,
-        -layer.width / 2, -layer.height / 2, layer.width, layer.height
-      );
-    } else if (phase === 'spinStart' && layer.startSpinImage.complete && layer.startSpinImage.naturalWidth > 0) {
-      const columns = 4;
-      const rows = layer.startSpinFrames / columns;
-      const frameWidth = layer.startSpinImage.naturalWidth / columns;
-      const frameHeight = layer.startSpinImage.naturalHeight / rows;
-      const frame = (ai.layerStartSpinFrames[index] || 0) % layer.startSpinFrames;
-      const sourceX = (frame % columns) * frameWidth;
-      const sourceY = Math.floor(frame / columns) * frameHeight;
-      ctx.drawImage(
-        layer.startSpinImage,
-        sourceX, sourceY, frameWidth, frameHeight,
-        -layer.width / 2, -layer.height / 2, layer.width, layer.height
-      );
-    } else if (layer.spinImage.complete && layer.spinImage.naturalWidth > 0) {
+    if (phase === 'fall') {
+      if (layer.fallImage.complete && layer.fallImage.naturalWidth > 0) {
+        const columns = layer.fallColumns;
+        const rows = layer.fallRows;
+        const frameWidth = layer.fallImage.naturalWidth / columns;
+        const frameHeight = layer.fallImage.naturalHeight / rows;
+        const frame = layerFallFrames[index] % layer.fallFrames;
+        const sourceX = (frame % columns) * frameWidth;
+        const sourceY = Math.floor(frame / columns) * frameHeight;
+        ctx.drawImage(
+          layer.fallImage,
+          sourceX, sourceY, frameWidth, frameHeight,
+          -layer.width / 2, -layer.height / 2, layer.width, layer.height
+        );
+      }
+    } else if (phase === 'spinStart') {
+      if (layer.startSpinImage.complete && layer.startSpinImage.naturalWidth > 0) {
+        const columns = 4;
+        const rows = layer.startSpinFrames / columns;
+        const frameWidth = layer.startSpinImage.naturalWidth / columns;
+        const frameHeight = layer.startSpinImage.naturalHeight / rows;
+        const frame = (ai.layerStartSpinFrames[index] || 0) % layer.startSpinFrames;
+        const sourceX = (frame % columns) * frameWidth;
+        const sourceY = Math.floor(frame / columns) * frameHeight;
+        ctx.drawImage(
+          layer.startSpinImage,
+          sourceX, sourceY, frameWidth, frameHeight,
+          -layer.width / 2, -layer.height / 2, layer.width, layer.height
+        );
+      }
+    } else if (phase === 'spin' && layer.spinImage.complete && layer.spinImage.naturalWidth > 0) {
       const columns = 4;
       const rows = layer.frames / columns;
       const frameWidth = layer.spinImage.naturalWidth / columns;
