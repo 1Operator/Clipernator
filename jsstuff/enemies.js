@@ -1483,7 +1483,7 @@ const BT_CAKEBOSS = new BTSelector(
         }
       }
 
-      const layerSpinFrameCounts = [60, 24, 60];
+      const layerSpinFrameCounts = [60, 77, 60];
       for (let i = 0; i < ai.layerSpinFrames.length; i++) {
         if (ai.layerPhases[i] !== 'spin') continue;
         ai.layerSpinFrameTicks[i]++;

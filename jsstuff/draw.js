@@ -545,8 +545,8 @@ function drawCakeBoss(epos, ehp, ai, frozen) {
   if (frozen) ctx.globalAlpha = 0.7;
 
   const layers = [
-    { fallImage: antipieLayer1FallImg, spinImage: antipieLayer1SpinImg, frames: 60, spinColumns: 4, fallFrames: 35, fallColumns: 4, fallRows: 9, fallScale: 1.3, width: 210, height: 140, y: 30 },
-    { fallImage: antipieLayer2FallImg, spinImage: antipieLayer2SpinImg, frames: 24, fallFrames: 51, fallColumns: 8, fallRows: 7, width: 164, height: 164, y: -33 },
+    { fallImage: antipieLayer1FallImg, spinImage: antipieLayer1SpinImg, frames: 60, spinColumns: 4, fallFrames: 35, fallColumns: 4, fallRows: 9, width: 250, height: 250, y: 30 },
+    { fallImage: antipieLayer2FallImg, spinImage: antipieLayer2SpinImg, frames: 77, spinColumns: 7, fallFrames: 51, fallColumns: 8, fallRows: 7, width: 164, height: 164, y: -33 },
     { fallImage: antipieLayer3FallImg, spinImage: antipieLayer3SpinImg, frames: 60, spinColumns: 4, fallFrames: 54, fallColumns: 8, fallRows: 8, width: 132, height: 132, y: -90 },
   ];
 
@@ -569,10 +569,10 @@ function drawCakeBoss(epos, ehp, ai, frozen) {
         ctx.drawImage(
           layer.fallImage,
           sourceX, sourceY, frameWidth, frameHeight,
-          -layer.width * (layer.fallScale || 1) / 2,
-          -layer.height * (layer.fallScale || 1) / 2,
-          layer.width * (layer.fallScale || 1),
-          layer.height * (layer.fallScale || 1)
+          -layer.width / 2,
+          -layer.height / 2,
+          layer.width,
+          layer.height
         );
       }
     } else if (phase === 'spin' && layer.spinImage.complete && layer.spinImage.naturalWidth > 0) {
