@@ -280,3 +280,9 @@ Sound effects are registered in `jsstuff/sounds.js`. “Wired” means the sound
 | `opening/typing1.mp3`–`typing3.mp3` | Wired: randomized opening-sequence typing sounds. |
 
 ---
+
+A utility slot on the top right, on the bottom right, and the top left. 
+
+Top Left (3rd slot): Yellow Border + Yellow Background
+Top Right (Primary slot): Gray Border + Yellow Background
+Bottom Right (2nd slot): Gray Border + Gray Background
