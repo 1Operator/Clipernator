@@ -1417,8 +1417,8 @@ const BT_CAKEBOSS = new BTSelector(
       ai.layerFallFrames = ai.layerFallFrames || [0, 0, 0];
       ai.layerFallFrameTicks = ai.layerFallFrameTicks || [0, 0, 0];
       ai.layerFallOffsets = ai.layerFallOffsets || [0, 0, 0];
-      ai.layerStartSpinFrames = ai.layerStartSpinFrames || [0, 0, 0];
-      ai.layerStartSpinFrameTicks = ai.layerStartSpinFrameTicks || [0, 0, 0];
+      ai.layerSpinFrames = ai.layerSpinFrames || [0, 0, 0];
+      ai.layerSpinFrameTicks = ai.layerSpinFrameTicks || [0, 0, 0];
 
       if (!ai.fallSequenceComplete) {
         const center = {
@@ -1427,11 +1427,21 @@ const BT_CAKEBOSS = new BTSelector(
         };
         pos.x = center.x;
         pos.y = center.y;
+        const dropHeight = center.y - bounds.top + 130;
+
+        if (ai.layerPhases[1] === 'spin' && ai.layerPhases[2] === 'hidden') {
+          ai.layerSpinDelay = (ai.layerSpinDelay || 0) - 1;
+          if (ai.layerSpinDelay <= 0) {
+            ai.layerPhases[2] = 'fall';
+            ai.layerFallFrames[2] = 0;
+            ai.layerFallFrameTicks[2] = 0;
+            ai.layerFallOffsets[2] = -dropHeight;
+          }
+        }
 
         const fallFrameCounts = [35, 51, 54];
         const bounceCounts = [2, 2, 1];
         const bounceHeights = [54, 38, 28];
-        const dropHeight = center.y - bounds.top + 130;
         for (let i = 0; i < 3; i++) {
           if (ai.layerPhases[i] !== 'fall') continue;
           ai.layerFallFrameTicks[i]++;
@@ -1456,40 +1466,16 @@ const BT_CAKEBOSS = new BTSelector(
           if (ai.layerFallFrames[i] >= fallFrameCounts[i]) {
             ai.layerFallFrames[i] = fallFrameCounts[i] - 1;
             ai.layerFallOffsets[i] = 0;
+            ai.layerPhases[i] = 'spin';
+            ai.layerSpinFrames[i] = 0;
+            ai.layerSpinFrameTicks[i] = 0;
             if (i === 0) {
-              ai.layerPhases[0] = 'spin';
               ai.layerPhases[1] = 'fall';
               ai.layerFallFrames[1] = 0;
               ai.layerFallFrameTicks[1] = 0;
               ai.layerFallOffsets[1] = -dropHeight;
             } else if (i === 1) {
-              ai.layerPhases[1] = 'spinStart';
-              ai.layerStartSpinFrames[1] = 0;
-              ai.layerStartSpinFrameTicks[1] = 0;
-            } else {
-              ai.layerPhases[2] = 'spinStart';
-              ai.layerStartSpinFrames[2] = 0;
-              ai.layerStartSpinFrameTicks[2] = 0;
-            }
-          }
-        }
-
-        for (let i = 1; i < 3; i++) {
-          if (ai.layerPhases[i] !== 'spinStart') continue;
-          ai.layerStartSpinFrameTicks[i]++;
-          if (ai.layerStartSpinFrameTicks[i] >= 4) {
-            ai.layerStartSpinFrameTicks[i] = 0;
-            ai.layerStartSpinFrames[i]++;
-          }
-          const startFrameCount = i === 1 ? 16 : 36;
-          if (ai.layerStartSpinFrames[i] >= startFrameCount) {
-            ai.layerStartSpinFrames[i] = 0;
-            ai.layerPhases[i] = 'spin';
-            if (i === 1) {
-              ai.layerPhases[2] = 'fall';
-              ai.layerFallFrames[2] = 0;
-              ai.layerFallFrameTicks[2] = 0;
-              ai.layerFallOffsets[2] = -dropHeight;
+              ai.layerSpinDelay = 64;
             } else {
               ai.fallSequenceComplete = true;
             }
@@ -1497,10 +1483,9 @@ const BT_CAKEBOSS = new BTSelector(
         }
       }
 
-      ai.layerSpinFrames = ai.layerSpinFrames || [0, 0, 0];
-      ai.layerSpinFrameTicks = ai.layerSpinFrameTicks || [0, 0, 0];
       const layerSpinFrameCounts = [60, 24, 60];
       for (let i = 0; i < ai.layerSpinFrames.length; i++) {
+        if (ai.layerPhases[i] !== 'spin') continue;
         ai.layerSpinFrameTicks[i]++;
         if (ai.layerSpinFrameTicks[i] >= 7) {
           ai.layerSpinFrameTicks[i] = 0;

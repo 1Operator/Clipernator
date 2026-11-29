@@ -545,9 +545,9 @@ function drawCakeBoss(epos, ehp, ai, frozen) {
   if (frozen) ctx.globalAlpha = 0.7;
 
   const layers = [
-    { image: antipieLayer1Img, fallImage: antipieLayer1FallImg, spinImage: antipieLayer1SpinImg, frames: 60, spinColumns: 4, fallFrames: 35, fallColumns: 4, fallRows: 9, fallScale: 1.3, width: 210, height: 140, y: 30 },
-    { image: antipieLayer2Img, fallImage: antipieLayer2FallImg, startSpinImage: antipieLayer2StartSpinImg, spinImage: antipieLayer2SpinImg, frames: 24, fallFrames: 51, fallColumns: 8, fallRows: 7, startSpinFrames: 16, width: 164, height: 164, y: -33 },
-    { image: antipieLayer3Img, fallImage: antipieLayer3FallImg, startSpinImage: antipieLayer3StartSpinImg, spinImage: antipieLayer3SpinImg, frames: 60, spinColumns: 4, fallFrames: 54, fallColumns: 8, fallRows: 8, startSpinFrames: 36, width: 132, height: 132, y: -90 },
+    { fallImage: antipieLayer1FallImg, spinImage: antipieLayer1SpinImg, frames: 60, spinColumns: 4, fallFrames: 35, fallColumns: 4, fallRows: 9, fallScale: 1.3, width: 210, height: 140, y: 30 },
+    { fallImage: antipieLayer2FallImg, spinImage: antipieLayer2SpinImg, frames: 24, fallFrames: 51, fallColumns: 8, fallRows: 7, width: 164, height: 164, y: -33 },
+    { fallImage: antipieLayer3FallImg, spinImage: antipieLayer3SpinImg, frames: 60, spinColumns: 4, fallFrames: 54, fallColumns: 8, fallRows: 8, width: 132, height: 132, y: -90 },
   ];
 
   layers.forEach((layer, index) => {
@@ -575,21 +575,6 @@ function drawCakeBoss(epos, ehp, ai, frozen) {
           layer.height * (layer.fallScale || 1)
         );
       }
-    } else if (phase === 'spinStart') {
-      if (layer.startSpinImage.complete && layer.startSpinImage.naturalWidth > 0) {
-        const columns = 4;
-        const rows = layer.startSpinFrames / columns;
-        const frameWidth = layer.startSpinImage.naturalWidth / columns;
-        const frameHeight = layer.startSpinImage.naturalHeight / rows;
-        const frame = (ai.layerStartSpinFrames[index] || 0) % layer.startSpinFrames;
-        const sourceX = (frame % columns) * frameWidth;
-        const sourceY = Math.floor(frame / columns) * frameHeight;
-        ctx.drawImage(
-          layer.startSpinImage,
-          sourceX, sourceY, frameWidth, frameHeight,
-          -layer.width / 2, -layer.height / 2, layer.width, layer.height
-        );
-      }
     } else if (phase === 'spin' && layer.spinImage.complete && layer.spinImage.naturalWidth > 0) {
       const columns = layer.spinColumns || 4;
       const rows = layer.frames / columns;
@@ -603,8 +588,6 @@ function drawCakeBoss(epos, ehp, ai, frozen) {
         sourceX, sourceY, frameWidth, frameHeight,
         -layer.width / 2, -layer.height / 2, layer.width, layer.height
       );
-    } else if (layer.image.complete && layer.image.naturalWidth > 0) {
-      ctx.drawImage(layer.image, -layer.width / 2, -layer.height / 2, layer.width, layer.height);
     }
     ctx.restore();
   });
