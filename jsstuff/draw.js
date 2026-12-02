@@ -545,9 +545,9 @@ function drawCakeBoss(epos, ehp, ai, frozen) {
   if (frozen) ctx.globalAlpha = 0.7;
 
   const layers = [
-    { fallImage: antipieLayer1FallImg, spinImage: antipieLayer1SpinImg, frames: 60, spinColumns: 4, fallFrames: 35, fallColumns: 4, fallRows: 9, width: 250, height: 250, y: 30 },
-    { fallImage: antipieLayer2FallImg, spinImage: antipieLayer2SpinImg, frames: 77, spinColumns: 7, fallFrames: 51, fallColumns: 8, fallRows: 7, width: 164, height: 164, y: -33 },
-    { fallImage: antipieLayer3FallImg, spinImage: antipieLayer3SpinImg, frames: 60, spinColumns: 4, fallFrames: 54, fallColumns: 8, fallRows: 8, width: 132, height: 132, y: -90 },
+    { fallImage: antipieLayer1FallImg, spinImage: antipieLayer1SpinImg, frames: 60, spinColumns: 4, spinRows: 15, fallFrames: 36, fallColumns: 4, fallRows: 9, width: 250, height: 250, y: 30 },
+    { fallImage: antipieLayer2FallImg, spinImage: antipieLayer2SpinImg, frames: 77, spinColumns: 7, spinRows: 11, fallFrames: 56, fallColumns: 8, fallRows: 7, width: 164, height: 164, y: -33 },
+    { fallImage: antipieLayer3FallImg, spinImage: antipieLayer3SpinImg, frames: 60, spinColumns: 4, spinRows: 15, fallFrames: 64, fallColumns: 8, fallRows: 8, width: 132, height: 132, y: -90 },
   ];
 
   layers.forEach((layer, index) => {
@@ -563,7 +563,7 @@ function drawCakeBoss(epos, ehp, ai, frozen) {
         const rows = layer.fallRows;
         const frameWidth = layer.fallImage.naturalWidth / columns;
         const frameHeight = layer.fallImage.naturalHeight / rows;
-        const frame = layerFallFrames[index] % layer.fallFrames;
+        const frame = Math.min(layerFallFrames[index], layer.fallFrames - 1);
         const sourceX = (frame % columns) * frameWidth;
         const sourceY = Math.floor(frame / columns) * frameHeight;
         ctx.drawImage(
@@ -577,7 +577,7 @@ function drawCakeBoss(epos, ehp, ai, frozen) {
       }
     } else if (phase === 'spin' && layer.spinImage.complete && layer.spinImage.naturalWidth > 0) {
       const columns = layer.spinColumns || 4;
-      const rows = layer.frames / columns;
+      const rows = layer.spinRows;
       const frameWidth = layer.spinImage.naturalWidth / columns;
       const frameHeight = layer.spinImage.naturalHeight / rows;
       const frame = layerSpinFrames[index] % layer.frames;
