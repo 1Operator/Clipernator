@@ -545,9 +545,9 @@ function drawCakeBoss(epos, ehp, ai, frozen) {
   if (frozen) ctx.globalAlpha = 0.7;
 
   const layers = [
-    { fallImage: antipieLayer1FallImg, spinImage: antipieLayer1SpinImg, frames: 60, spinColumns: 4, spinRows: 15, fallFrames: 36, fallColumns: 4, fallRows: 9, width: 250, height: 250, y: 30 },
-    { fallImage: antipieLayer2FallImg, spinImage: antipieLayer2SpinImg, frames: 44, spinColumns: 4, spinRows: 11, fallFrames: 51, fallColumns: 8, fallRows: 7, width: 164, height: 164, y: -33 },
-    { fallImage: antipieLayer3FallImg, spinImage: antipieLayer3SpinImg, frames: 60, spinColumns: 4, spinRows: 15, fallFrames: 54, fallColumns: 8, fallRows: 8, width: 132, height: 132, y: -90 },
+    { fallImage: antipieLayer1FallImg, spinImage: antipieLayer1SpinImg, frames: 60, spinColumns: 4, spinRows: 15, fallFrames: 36, fallColumns: 4, fallRows: 9, width: 250, height: 250, fallWidth: 280, fallHeight: 280, y: 30 },
+    { fallImage: antipieLayer2FallImg, spinImage: antipieLayer2SpinImg, frames: 44, spinColumns: 4, spinRows: 11, fallFrames: 51, fallColumns: 8, fallRows: 7, width: 188, height: 188, y: -33 },
+    { fallImage: antipieLayer3FallImg, spinImage: antipieLayer3SpinImg, frames: 60, spinColumns: 4, spinRows: 15, fallFrames: 54, fallColumns: 8, fallRows: 8, width: 152, height: 152, y: -90 },
   ];
 
   layers.forEach((layer, index) => {
@@ -566,13 +566,15 @@ function drawCakeBoss(epos, ehp, ai, frozen) {
         const frame = Math.min(layerFallFrames[index], layer.fallFrames - 1);
         const sourceX = (frame % columns) * frameWidth;
         const sourceY = Math.floor(frame / columns) * frameHeight;
+        const drawWidth = layer.fallWidth ?? layer.width;
+        const drawHeight = layer.fallHeight ?? layer.height;
         ctx.drawImage(
           layer.fallImage,
           sourceX, sourceY, frameWidth, frameHeight,
-          -layer.width / 2,
-          -layer.height / 2,
-          layer.width,
-          layer.height
+          -drawWidth / 2,
+          -drawHeight / 2,
+          drawWidth,
+          drawHeight
         );
       }
     } else if (phase === 'spin' && layer.spinImage.complete && layer.spinImage.naturalWidth > 0) {
