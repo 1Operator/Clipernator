@@ -535,6 +535,7 @@ function drawGiftBox(epos, ehp, ai, frozen, advanceVisualState = true) {
 function drawCakeBoss(epos, ehp, ai, frozen) {
   const { x, y } = epos;
   const layerOffsets = ai.layerDashOffsets || [0, 0, 0];
+  const layerOrbitOffsets = ai.layerOrbitOffsets || [];
   const layerSpinFrames = ai.layerSpinFrames || [0, 0, 0];
   const layerPhases = ai.layerPhases || ['spin', 'spin', 'spin'];
   const layerFallFrames = ai.layerFallFrames || [0, 0, 0];
@@ -556,7 +557,11 @@ function drawCakeBoss(epos, ehp, ai, frozen) {
 
     ctx.save();
     const fallOffset = phase === 'fall' ? (layerFallOffsets[index] || 0) : 0;
-    ctx.translate(layerOffsets[index] || 0, layer.y + fallOffset);
+    const orbitOffset = layerOrbitOffsets[index];
+    ctx.translate(
+      (layerOffsets[index] || 0) + (orbitOffset?.x || 0),
+      layer.y + fallOffset + (orbitOffset?.y || 0)
+    );
     if (phase === 'fall') {
       if (layer.fallImage.complete && layer.fallImage.naturalWidth > 0) {
         const columns = layer.fallColumns;

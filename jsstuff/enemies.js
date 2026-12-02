@@ -1419,6 +1419,7 @@ const BT_CAKEBOSS = new BTSelector(
       ai.layerFallOffsets = ai.layerFallOffsets || [0, 0, 0];
       ai.layerSpinFrames = ai.layerSpinFrames || [0, 0, 0];
       ai.layerSpinFrameTicks = ai.layerSpinFrameTicks || [0, 0, 0];
+      ai.layerOrbitAngles = ai.layerOrbitAngles || [0, Math.PI * 2 / 3, Math.PI * 4 / 3];
 
       if (!ai.fallSequenceComplete) {
         const center = {
@@ -1485,6 +1486,20 @@ const BT_CAKEBOSS = new BTSelector(
             }
           }
         }
+      }
+
+      if (ai.fallSequenceComplete) {
+        const layerOrbitSpeeds = [0.035, -0.028, 0.041];
+        const layerOrbitRadii = [10, 13, 8];
+        ai.layerOrbitBlend = Math.min(1, (ai.layerOrbitBlend || 0) + 1 / 45);
+        ai.layerOrbitOffsets = ai.layerOrbitAngles.map((angle, index) => {
+          const nextAngle = angle + layerOrbitSpeeds[index];
+          ai.layerOrbitAngles[index] = nextAngle;
+          return {
+            x: Math.cos(nextAngle) * layerOrbitRadii[index] * ai.layerOrbitBlend,
+            y: Math.sin(nextAngle) * layerOrbitRadii[index] * ai.layerOrbitBlend,
+          };
+        });
       }
 
       const layerSpinFrameCounts = [60, 44, 60];

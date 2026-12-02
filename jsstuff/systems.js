@@ -2583,6 +2583,8 @@ function startAntipieBoss(centered = false) {
     orbitRetargetTimer: 0,
     layerSpinFrames: [0, 0, 0],
     layerSpinFrameTicks: [0, 0, 0],
+    layerOrbitAngles: [0, Math.PI * 2 / 3, Math.PI * 4 / 3],
+    layerOrbitBlend: 0,
     layerPhases: ['fall', 'hidden', 'hidden'],
     layerFallFrames: [0, 0, 0],
     layerFallFrameTicks: [0, 0, 0],

@@ -147,7 +147,7 @@ Selecting an enemy process enables **Damage Process** when enough chips are avai
 - **Water Balloon** — wanders but steers back toward Clippy when beyond its leash distance; periodically fires tears at Clippy. In Hard mode, a balloon ridden by a Party Hat occasionally circles quickly toward Clippy while firing a red homing volley.
 - **Gift Box** — slow wind-up explosion on proximity; player can grab and throw it
 - **Party Hat** — fast, periodically speed-dives at player
-- **AntiPie** (wave 11) — the desktop program expands the MGW arena before the boss appears. AntiPie enters with a three-layer sequence: the first layer reaches its stacked position by the 11th fall frame and bounces in place through the remaining fall frames; the upper layers use their own fall timing. Each completed layer immediately begins its spin animation as the next layer falls into position. The middle layer's spin sheet has 44 frames in a 4-column, 11-row grid. Combat phases are temporarily disabled while the appearance is refined.
+- **AntiPie** (wave 11) — the desktop program expands the MGW arena before the boss appears. AntiPie enters with a three-layer sequence: the first layer reaches its stacked position by the 11th fall frame and bounces in place through the remaining fall frames; the upper layers use their own fall timing. Each completed layer immediately begins its spin animation as the next layer falls into position. During combat, all layers follow AntiPie's shared movement with small, desynchronized circular offsets of their own. The middle layer's spin sheet has 44 frames in a 4-column, 11-row grid. Combat phases are temporarily disabled while the appearance is refined.
 
 ### Floor 2
 
