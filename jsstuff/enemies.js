@@ -1439,7 +1439,7 @@ const BT_CAKEBOSS = new BTSelector(
           }
         }
 
-        const fallFrameCounts = [36, 56, 64];
+        const fallFrameCounts = [36, 51, 54];
         const descentFrames = 10;
         const bounceCounts = [2, 2, 1];
         const bounceHeights = [54, 38, 28];
@@ -1452,13 +1452,21 @@ const BT_CAKEBOSS = new BTSelector(
           }
           const fallFramePosition =
             ai.layerFallFrames[i] + ai.layerFallFrameTicks[i] / 4;
-          const descentProgress = Math.min(1, fallFramePosition / descentFrames);
-          const easedDescent = descentProgress * descentProgress;
-          const bounceProgress = Math.min(
+          const fallProgress = Math.min(
             1,
-            Math.max(0, (fallFramePosition - descentFrames) /
-              (fallFrameCounts[i] - 1 - descentFrames))
+            fallFramePosition / (fallFrameCounts[i] - 1)
           );
+          const descentProgress = i === 0
+            ? Math.min(1, fallFramePosition / descentFrames)
+            : Math.min(1, fallProgress / 0.78);
+          const easedDescent = descentProgress * descentProgress;
+          const bounceProgress = i === 0
+            ? Math.min(
+              1,
+              Math.max(0, (fallFramePosition - descentFrames) /
+                (fallFrameCounts[i] - 1 - descentFrames))
+            )
+            : Math.max(0, (fallProgress - 0.78) / 0.22);
           const bounce = Math.pow(
             Math.sin(Math.PI * bounceCounts[i] * bounceProgress),
             2
