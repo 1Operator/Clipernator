@@ -547,8 +547,8 @@ function drawCakeBoss(epos, ehp, ai, frozen) {
 
   const layers = [
     { fallImage: antipieLayer1FallImg, spinImage: antipieLayer1SpinImg, frames: 60, spinColumns: 4, spinRows: 15, fallFrames: 36, fallColumns: 4, fallRows: 9, width: 250, height: 250, fallWidth: 280, fallHeight: 280, y: 30 },
-    { fallImage: antipieLayer2FallImg, spinImage: antipieLayer2SpinImg, frames: 44, spinColumns: 4, spinRows: 11, fallFrames: 51, fallColumns: 8, fallRows: 7, width: 188, height: 188, y: -33 },
-    { fallImage: antipieLayer3FallImg, spinImage: antipieLayer3SpinImg, frames: 60, spinColumns: 4, spinRows: 15, fallFrames: 54, fallColumns: 8, fallRows: 8, width: 152, height: 152, y: -90 },
+    { fallImage: antipieLayer2FallImg, spinImage: antipieLayer2SpinImg, frames: 44, spinColumns: 4, spinRows: 11, fallFrames: 51, fallColumns: 8, fallRows: 7, width: 188, height: 188, y: -21 },
+    { fallImage: antipieLayer3FallImg, spinImage: antipieLayer3SpinImg, frames: 60, spinColumns: 4, spinRows: 15, fallFrames: 54, fallColumns: 8, fallRows: 8, width: 152, height: 152, y: -72 },
   ];
 
   layers.forEach((layer, index) => {
