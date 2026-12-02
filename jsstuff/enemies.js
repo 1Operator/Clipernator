@@ -1489,8 +1489,8 @@ const BT_CAKEBOSS = new BTSelector(
       }
 
       if (ai.fallSequenceComplete) {
-        const layerOrbitSpeeds = [0.035, -0.028, 0.041];
-        const layerOrbitRadii = [10, 13, 8];
+        const layerOrbitSpeeds = [0.07, -0.056, 0.082];
+        const layerOrbitRadii = [5, 6, 4];
         ai.layerOrbitBlend = Math.min(1, (ai.layerOrbitBlend || 0) + 1 / 45);
         ai.layerOrbitOffsets = ai.layerOrbitAngles.map((angle, index) => {
           const nextAngle = angle + layerOrbitSpeeds[index];
