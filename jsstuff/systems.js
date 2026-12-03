@@ -1052,12 +1052,13 @@ function playEnemyIdleSounds() {
       keys = ['PartyHatIdle1', 'PartyHatIdle2'];
     }
 
-    if (!shouldPlay) continue;
+    if (!keys.length) continue;
     ai.idleSoundCooldown ??= 120 + Math.floor(Math.random() * 241);
     if (ai.idleSoundCooldown > 0) {
       ai.idleSoundCooldown--;
-      if (ai.idleSoundCooldown > 0) continue;
+      if (ai.idleSoundCooldown > 0 || !shouldPlay) continue;
     }
+    if (!shouldPlay) continue;
 
     const key = keys[Math.floor(Math.random() * keys.length)];
     const pitch = 0.9 + Math.random() * 0.2;
@@ -2111,6 +2112,7 @@ if (gs.glowExplosionTimer > 0) gs.glowExplosionTimer--;
   }
 
   if (gs.gunRevealProgress !== null && gs.gunRevealProgress < 1) {
+    if (gs.gunRevealProgress === 0) SFX.play('shotgunReveal', 0.75);
     gs.gunRevealProgress = Math.min(1, gs.gunRevealProgress + 1 / 54);
     if (gs.gunRevealProgress === 1) {
       gs.gunAcquired = true;

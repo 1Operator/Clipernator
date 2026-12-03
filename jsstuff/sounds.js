@@ -440,6 +440,7 @@ SFX.load('reloadStart2',     'sounds/soundeffects/player/ReloadStart2.mp3');
 SFX.load('reloadStart3',     'sounds/soundeffects/player/ReloadStart3.mp3');
 SFX.load('reloadFinish',     'sounds/soundeffects/player/ReloadFinish.mp3');
 SFX.load('playerDamage',     'sounds/soundeffects/player/PlayerDamage.mp3');
+SFX.load('shotgunReveal',    'sounds/soundeffects/player/ShotgunReveal.mp3');
 SFX.load('clippySpeak',      'sounds/soundeffects/player/ClippySpeak.mp3');
 SFX.load('clippyDamage',     'sounds/soundeffects/player/ClippyDamage.mp3');
 SFX.load('clippyDeath',      'sounds/soundeffects/player/ClippyDeath.mp3');
