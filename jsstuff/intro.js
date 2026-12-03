@@ -235,7 +235,7 @@ function stopSound(key) {
     { text: '  [!!] PARTY.EXE  ............. flagged', color: '#ff4444', delay: 400 },
     { text: '  [OK] SHELL32.DLL', color: '#00ff66', delay: 200 },
     { text: '', delay: 150 },
-    { text: 'Starting Windows...', color: '#ffffff', delay: 500 },
+    { text: 'Starting Drawa...', color: '#ffffff', delay: 500 },
   ];
 
   // Desktop
