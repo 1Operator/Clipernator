@@ -140,6 +140,7 @@ vel.vy = (vel.vy || 0) * 0.88 + driftY * phy.speed;
             ai.uForkTargetId = forkTargetId;
             ai.uState = 'FORK_GRAB_TELEGRAPH';
             ai.uTelegraphTimer = 24;
+            SFX.playAt('UtensilWindUp', pos.x, pos.y, 0.55);
             const fdx = forkTargetPos.x - pos.x, fdy = forkTargetPos.y - pos.y;
             const fd = Math.hypot(fdx, fdy) || 1;
             ai.uLaunchDir = { x: fdx / fd, y: fdy / fd };
@@ -163,6 +164,7 @@ vel.vy = (vel.vy || 0) * 0.88 + driftY * phy.speed;
               ai.uForkTargetId = nearestEnemyId;
               ai.uState = 'FORK_GRAB_TELEGRAPH';
               ai.uTelegraphTimer = 24;
+              SFX.playAt('UtensilWindUp', pos.x, pos.y, 0.55);
               const fdx = nearestEnemy.x - pos.x, fdy = nearestEnemy.y - pos.y;
               const fd = Math.hypot(fdx, fdy) || 1;
               ai.uLaunchDir = { x: fdx / fd, y: fdy / fd };
@@ -174,6 +176,7 @@ vel.vy = (vel.vy || 0) * 0.88 + driftY * phy.speed;
               ai.uState = 'TELEGRAPH';
               ai.uActiveIdx = 0; // fork is always index 0 conceptually
               ai.uTelegraphTimer = 28;
+              SFX.playAt('UtensilWindUp', pos.x, pos.y, 0.55);
               ai.uLaunchDir = { x: dx / dist, y: dy / dist };
               ai.uTipX = pos.x + Math.cos(ai.uOrbitAngle) * 20;
               ai.uTipY = pos.y + Math.sin(ai.uOrbitAngle) * 20;
@@ -373,7 +376,13 @@ vel.vy = (vel.vy || 0) * 0.88 + driftY * phy.speed;
         const rd  = Math.hypot(rdx, rdy) || 1;
         ai.uTipX += (rdx / rd) * 10 * attackSpeed;
         ai.uTipY += (rdy / rd) * 10 * attackSpeed;
-        if (rd < 22) { ai.uState = 'IDLE'; ai.uActiveIdx = -1; ai.uForkTargetId = null; spawnParticles(pos.x, pos.y, '#cccccc', 4); }
+        if (rd < 22) {
+          ai.uState = 'IDLE';
+          ai.uActiveIdx = -1;
+          ai.uForkTargetId = null;
+          SFX.playAt('UtensilPickUp', pos.x, pos.y, 0.55);
+          spawnParticles(pos.x, pos.y, '#cccccc', 4);
+        }
       }
 
       // ── Legacy TELEGRAPH/LAUNCH for player-stab fallback ──
@@ -430,6 +439,7 @@ vel.vy = (vel.vy || 0) * 0.88 + driftY * phy.speed;
         ai.uActiveIdx = subtype === 'knife' ? 1 : 2;
         ai.uState     = 'TELEGRAPH';
         ai.uTelegraphTimer = 28;
+        SFX.playAt('UtensilWindUp', pos.x, pos.y, 0.55);
         ai.uLaunchDir  = { x: dx / dist, y: dy / dist };
         const orbitA   = ai.uOrbitAngle + (ai.uActiveIdx / 3) * Math.PI * 2;
         ai.uTipX = pos.x + Math.cos(orbitA) * 20;
@@ -554,6 +564,7 @@ vel.vy = (vel.vy || 0) * 0.88 + driftY * phy.speed;
         ai.uState = 'IDLE';
         ai.uActiveIdx = -1;
         ai.uHitTargets = null;
+        SFX.playAt('UtensilPickUp', pos.x, pos.y, 0.55);
         spawnParticles(pos.x, pos.y, '#cccccc', 4);
       }
     }
