@@ -372,7 +372,7 @@ const SFX = {
     if (this._muted) return;
     const src = this._cache[key];
     if (!src) return;
-    if (typeof gs === 'undefined' || !gs.playerId) { this.play(key, volumeOverride); return; }
+    if (typeof gs === 'undefined' || gs.playerId == null) { this.play(key, volumeOverride); return; }
     const ppos = ECS.get(gs.playerId, 'pos');
     if (!ppos) { this.play(key, volumeOverride); return; }
     const FALLOFF_START = 180;
@@ -396,7 +396,7 @@ const SFX = {
     if (this._muted) return;
     const src = this._cache[key];
     if (!src) return;
-    if (typeof gs === 'undefined' || !gs.playerId) { this.playWithRate(key, volumeOverride, undefined, playbackRate); return; }
+    if (typeof gs === 'undefined' || gs.playerId == null) { this.playWithRate(key, volumeOverride, undefined, playbackRate); return; }
     const ppos = ECS.get(gs.playerId, 'pos');
     if (!ppos) { this.playWithRate(key, volumeOverride, undefined, playbackRate); return; }
     const FALLOFF_START = 180;

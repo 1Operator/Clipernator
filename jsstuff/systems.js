@@ -1024,7 +1024,7 @@ function despawnCor(id, pos, color) {
 }
 
 function playEnemyIdleSounds() {
-  if (!gs?.playerId) return;
+  if (gs?.playerId == null) return;
   const ppos = ECS.get(gs.playerId, 'pos');
   if (!ppos) return;
 
