@@ -109,7 +109,7 @@ The IPartyHat should give any WaterBalloon combinaton higher accuracy (less curv
 
 
 
-
+- There will probably be new wave variants that are not pure combat. Maybe waves that act as puzzles or tests of movement/items. Minesweeper is one that comes to mind, as it would be fairly easy to incorporate gift boxes as mines. Though the idea is very fuzzy, I don't know what context these waves would happen, whether they would be random or chosen or a combination of some sort.
 - General item pool needs at least 5 more items
 - Different shotgun/weapon variants could be considered, but they need to be unique while still being compatiable with items
 
